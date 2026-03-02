@@ -9,6 +9,10 @@ function hideAllContainer() {
 hideAllContainer();
 
 const loadPost = () => {
+    hideAllContainer();
+    document.getElementById("current-tab").innerText = "loading...";
+    document.getElementById("empty").classList.add("hidden");
+
     const url = "https://jsonplaceholder.typicode.com/posts";
     fetch(url)
         .then((res) => res.json())
@@ -16,6 +20,10 @@ const loadPost = () => {
 }
 
 const loadComments = () => {
+    hideAllContainer();
+    document.getElementById("current-tab").innerText = "loading...";
+    document.getElementById("empty").classList.add("hidden");
+
     const url = "https://jsonplaceholder.typicode.com/comments";
 
     fetch(url)
@@ -24,7 +32,6 @@ const loadComments = () => {
 }
 
 const displayPosts = (postsData) => {
-    hideAllContainer();
     const postContainer = document.getElementById("post-container");
     postContainer.classList.remove("hidden");
     postContainer.innerHTML = "";
@@ -45,11 +52,9 @@ const displayPosts = (postsData) => {
 
     document.getElementById("current-tab").innerText = "All Posts"
     document.getElementById("empty").classList.add("hidden");
-
 }
 
 const displayComments = (commentsData) => {
-    hideAllContainer();
     const commentContainer = document.getElementById("comment-container");
     commentContainer.classList.remove("hidden");
     commentContainer.innerHTML = "";

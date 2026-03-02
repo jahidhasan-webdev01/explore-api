@@ -53,6 +53,12 @@
             font-weight: bolder;
         }
 
+        #current-tab {
+            margin-top: 20px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
         @media screen and (max-width: 700px) {
             .container {
                 grid-template-columns: repeat(1, 1fr);
@@ -83,7 +89,7 @@
     <button onclick="loadComments()">Load Comments</button>
 
     <div>
-        <h2 id="current-tab"></h2>
+        <p id="current-tab"></p>
         <div id="post-container" class="container">
         </div>
 
