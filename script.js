@@ -8,27 +8,28 @@ function hideAllContainer() {
 
 hideAllContainer();
 
-const loadPost = () => {
+const loadPost = async () => {
     hideAllContainer();
     document.getElementById("current-tab").innerText = "loading...";
     document.getElementById("empty").classList.add("hidden");
 
     const url = "https://jsonplaceholder.typicode.com/posts";
-    fetch(url)
-        .then((res) => res.json())
-        .then((data) => displayPosts(data))
+
+    const res = await fetch(url)
+    const data = await res.json()
+    displayPosts(data)
 }
 
-const loadComments = () => {
+const loadComments = async () => {
     hideAllContainer();
     document.getElementById("current-tab").innerText = "loading...";
     document.getElementById("empty").classList.add("hidden");
 
     const url = "https://jsonplaceholder.typicode.com/comments";
 
-    fetch(url)
-        .then((res) => res.json())
-        .then((data) => displayComments(data))
+    const res = await fetch(url)
+    const data = await res.json()
+    displayComments(data)
 }
 
 const displayPosts = (postsData) => {
